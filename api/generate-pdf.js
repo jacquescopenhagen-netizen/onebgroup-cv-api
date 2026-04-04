@@ -36,7 +36,8 @@ function buildHTML(cvData, branded) {
         <span class="exp-period">${e.period || ''}</span>
       </div>
       <div class="exp-company">${e.company || ''}</div>
-      <div class="exp-desc">${(e.description || '').replace(/\n/g, '<br>')}</div>
+      <div class="exp-desc">${(e.description || '').replace(/\n/g, '<br>').replace(/^- /gm, '• ')}</div>
+      ${e.techStack ? `<div class="exp-tech"><span class="exp-tech-label">Tech:</span> ${e.techStack}</div>` : ''}
     </div>`).join('');
 
   const topSkillsHTML = topSkills.length ? `
@@ -100,6 +101,8 @@ body { font-family: 'DM Sans', sans-serif; background: white; color: #1e1e1e; }
 .exp-period { font-size: 0.78rem; color: #6e6e6e; }
 .exp-company { font-size: 0.82rem; color: #2d5a8a; margin-bottom: 6px; }
 .exp-desc { font-size: 0.82rem; line-height: 1.65; color: #444; }
+.exp-tech { font-size: 0.75rem; color: #6e6e6e; margin-top: 6px; }
+.exp-tech-label { font-weight: 600; color: #2d5a8a; }
 .skills-grid { display: flex; flex-wrap: wrap; gap: 6px; }
 .skill-chip { background: #f4f2ee; border: 1px solid #e2ddd7; color: #1e1e1e; font-size: 0.76rem; padding: 3px 10px; border-radius: 4px; }
 .edu-item { margin-bottom: 14px; page-break-inside: avoid; break-inside: avoid; }
