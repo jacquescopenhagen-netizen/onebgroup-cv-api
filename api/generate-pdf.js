@@ -15,7 +15,6 @@ function buildHTML(cvData, branded) {
 
   const name = [firstName, lastName].filter(Boolean).join(' ');
   const contact = [email, phone, location, linkedin].filter(Boolean).join('  ·  ');
-
   const cutoffYear = new Date().getFullYear() - (yearFilter || 50);
 
   function parseEndYear(period) {
@@ -49,7 +48,6 @@ function buildHTML(cvData, branded) {
     </div>` : '';
 
   const skillsHTML = allSkills.map(s => `<span class="skill-chip">${s}</span>`).join('');
-
   const eduHTML = (education || []).map(e => `
     <div class="edu-item">
       <div class="edu-degree">${e.degree || ''}</div>
@@ -76,7 +74,7 @@ function buildHTML(cvData, branded) {
 
   const photoHTML = photoUrl
     ? `<img src="${photoUrl}" class="photo" alt="">`
-    : `<div class="photo-placeholder">👤</div>`;
+    : `<div class="photo-placeholder"></div>`;
 
   return `<!DOCTYPE html>
 <html>
@@ -96,7 +94,7 @@ body { font-family: 'DM Sans', sans-serif; background: white; color: #1e1e1e; }
 .cv-title { font-size: 0.9rem; color: #2d5a8a; font-weight: 500; margin-bottom: 12px; }
 .cv-contact { font-size: 0.78rem; color: #6e6e6e; }
 .photo { width: 100px; height: 120px; object-fit: cover; border-radius: 4px; }
-.photo-placeholder { width: 100px; height: 120px; background: #e2ddd7; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+.photo-placeholder { width: 100px; height: 120px; background: #e2ddd7; border-radius: 4px; }
 .cv-body { padding: 20px 40px; }
 .cv-section { margin-bottom: 20px; page-break-inside: avoid; break-inside: avoid; }
 .section-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #2d5a8a; margin-bottom: 12px; padding-bottom: 5px; border-bottom: 1.5px solid ${branded ? '#c8a96e' : '#e2ddd7'}; page-break-after: avoid; break-after: avoid; }
@@ -112,7 +110,7 @@ body { font-family: 'DM Sans', sans-serif; background: white; color: #1e1e1e; }
 .exp-period { font-size: 0.78rem; color: #6e6e6e; }
 .exp-company { font-size: 0.82rem; color: #2d5a8a; margin-bottom: 6px; }
 .exp-desc { font-size: 0.82rem; line-height: 1.65; color: #444; }
-.skills-grid { display: flex; flex-wrap: wrap; gap: 6px; page-break-inside: avoid; break-inside: avoid; }
+.skills-grid { display: flex; flex-wrap: wrap; gap: 6px; }
 .skill-chip { background: #f4f2ee; border: 1px solid #e2ddd7; color: #1e1e1e; font-size: 0.76rem; padding: 3px 10px; border-radius: 4px; }
 .edu-item { margin-bottom: 14px; page-break-inside: avoid; break-inside: avoid; }
 .edu-degree { font-weight: 600; font-size: 0.88rem; }
@@ -187,7 +185,7 @@ export default async function handler(req, res) {
         <span><span class="pageNumber"></span>/<span class="totalPages"></span></span>
       </div>` : '<span></span>';
 
-    const pdf = await page.pdf({
+    const pdfBuffer = await page.pdf({
       format: 'A4',
       printBackground: true,
       margin: {
@@ -203,9 +201,11 @@ export default async function handler(req, res) {
 
     await browser.close();
 
+    const buffer = Buffer.from(pdfBuffer);
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Disposition', `attachment; filename="${filename || 'CV.pdf'}"`);
-    res.send(pdf);
+    res.setHeader('Content-Length', buffer.length);
+    res.end(buffer);
 
   } catch (err) {
     console.error('PDF error:', err);
