@@ -83,6 +83,7 @@ function buildHTML(cvData, branded) {
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
+@page :first { margin-top: 0mm; }
 body { font-family: 'DM Sans', sans-serif; background: white; color: #1e1e1e; }
 .logo-banner { text-align: center; padding: 28px 40px 16px; }
 .logo-wordmark { font-family: 'DM Sans', sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 4px; color: #333; text-transform: uppercase; margin-bottom: 8px; }
@@ -169,17 +170,9 @@ export default async function handler(req, res) {
     const page = await browser.newPage();
     await page.setContent(html, { waitUntil: 'networkidle0', timeout: 30000 });
 
-    // Header only shows from page 2 onwards
-    // We use JavaScript in the header template to hide it on page 1
+    // Header shows from page 2 onwards - @page :first removes top margin on page 1
     const headerTemplate = branded ? `
       <div style="width:100%; text-align:center; padding: 8px 0; font-size:9px; font-family: sans-serif; color: #333;">
-        <div class="pageNumber" style="display:none;"></div>
-        <script>
-          // Hide header on first page
-          if (document.querySelector('.pageNumber').textContent.trim() === '1') {
-            document.currentScript.parentElement.style.visibility = 'hidden';
-          }
-        </script>
         <div style="font-weight:700; letter-spacing:4px; margin-bottom:3px;">ONE B GROUP</div>
         <div style="display:flex; align-items:center; justify-content:center; gap:8px;">
           <div style="width:35px; height:0.5px; background:#aaa;"></div>
@@ -200,7 +193,7 @@ export default async function handler(req, res) {
       margin: {
         top: branded ? '22mm' : '12mm',
         right: '12mm',
-        bottom: branded ? '18mm' : '12mm',
+        bottom: branded ? '16mm' : '12mm',
         left: '12mm'
       },
       displayHeaderFooter: branded,
