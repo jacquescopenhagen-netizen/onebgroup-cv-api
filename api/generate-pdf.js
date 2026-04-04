@@ -77,14 +77,14 @@ function buildHTML(cvData, branded) {
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'DM Sans', sans-serif; background: white; color: #1e1e1e; }
 
-.cv-header { padding: 32px 40px 28px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; border-bottom: 1px solid #e2ddd7; }
+.cv-header { padding: 20px 32px 20px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; border-bottom: 1px solid #e2ddd7; }
 .cv-name { font-family: 'DM Serif Display', serif; font-size: 2rem; color: #1a2e4a; line-height: 1.1; margin-bottom: 4px; }
 .cv-title { font-size: 0.9rem; color: #2d5a8a; font-weight: 500; margin-bottom: 12px; }
 .cv-contact { font-size: 0.78rem; color: #6e6e6e; }
 .photo { width: 100px; height: 120px; object-fit: cover; border-radius: 4px; }
 .photo-placeholder { width: 100px; height: 120px; background: #e2ddd7; border-radius: 4px; }
-.cv-body { padding: 20px 40px; }
-.cv-section { margin-bottom: 20px; page-break-inside: avoid; break-inside: avoid; }
+.cv-body { padding: 14px 32px; }
+.cv-section { margin-bottom: 14px; }
 .section-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #2d5a8a; margin-bottom: 12px; padding-bottom: 5px; border-bottom: 1.5px solid ${branded ? '#c8a96e' : '#e2ddd7'}; page-break-after: avoid; break-after: avoid; }
 .profile-text { font-size: 0.88rem; line-height: 1.7; color: #333; }
 .top-skills { margin-top: 14px; }
@@ -178,10 +178,10 @@ export default async function handler(req, res) {
       format: 'A4',
       printBackground: true,
       margin: {
-        top: branded ? '22mm' : '12mm',
-        right: '12mm',
-        bottom: branded ? '16mm' : '12mm',
-        left: '12mm'
+        top: branded ? '18mm' : '10mm',
+        right: '10mm',
+        bottom: branded ? '14mm' : '10mm',
+        left: '10mm'
       },
       displayHeaderFooter: branded,
       headerTemplate,
