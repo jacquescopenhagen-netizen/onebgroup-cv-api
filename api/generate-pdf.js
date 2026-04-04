@@ -80,7 +80,8 @@ body { font-family: 'DM Sans', sans-serif; background: white; color: #1e1e1e; }
 .cv-header { padding: 20px 32px 20px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; border-bottom: 1px solid #e2ddd7; }
 .cv-name { font-family: 'DM Serif Display', serif; font-size: 2rem; color: #1a2e4a; line-height: 1.1; margin-bottom: 4px; }
 .cv-title { font-size: 0.9rem; color: #2d5a8a; font-weight: 500; margin-bottom: 6px; }
-.cv-consultant { font-size: 0.8rem; color: #1e1e1e; font-weight: 500; margin-top: 10px; margin-bottom: 8px; }
+.cv-consultant { font-size: 0.78rem; color: #6e6e6e; margin-top: 16px; margin-bottom: 4px; line-height: 1.6; }
+.cv-consultant strong { color: #1e1e1e; font-weight: 600; }
 .cv-contact { font-size: 0.78rem; color: #6e6e6e; }
 .photo { width: 100px; height: 120px; object-fit: cover; border-radius: 4px; }
 .photo-placeholder { width: 100px; height: 120px; background: #e2ddd7; border-radius: 4px; }
