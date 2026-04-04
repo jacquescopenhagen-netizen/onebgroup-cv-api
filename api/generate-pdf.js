@@ -169,8 +169,17 @@ export default async function handler(req, res) {
     const page = await browser.newPage();
     await page.setContent(html, { waitUntil: 'networkidle0', timeout: 30000 });
 
+    // Header only shows from page 2 onwards
+    // We use JavaScript in the header template to hide it on page 1
     const headerTemplate = branded ? `
       <div style="width:100%; text-align:center; padding: 8px 0; font-size:9px; font-family: sans-serif; color: #333;">
+        <div class="pageNumber" style="display:none;"></div>
+        <script>
+          // Hide header on first page
+          if (document.querySelector('.pageNumber').textContent.trim() === '1') {
+            document.currentScript.parentElement.style.visibility = 'hidden';
+          }
+        </script>
         <div style="font-weight:700; letter-spacing:4px; margin-bottom:3px;">ONE B GROUP</div>
         <div style="display:flex; align-items:center; justify-content:center; gap:8px;">
           <div style="width:35px; height:0.5px; background:#aaa;"></div>
@@ -189,7 +198,7 @@ export default async function handler(req, res) {
       format: 'A4',
       printBackground: true,
       margin: {
-        top: branded ? '28mm' : '12mm',
+        top: branded ? '22mm' : '12mm',
         right: '12mm',
         bottom: branded ? '18mm' : '12mm',
         left: '12mm'
