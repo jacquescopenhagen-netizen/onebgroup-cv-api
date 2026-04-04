@@ -62,15 +62,7 @@ function buildHTML(cvData, branded) {
       <span class="lang-level">${l.level || ''}</span>
     </div>`).join('');
 
-  const logoHTML = branded ? `
-    <div class="logo-banner">
-      <div class="logo-wordmark">ONE B GROUP</div>
-      <div class="logo-tagline">
-        <span class="tagline-line"></span>
-        <span class="tagline-text">PEOPLE, CULTURE, TECH</span>
-        <span class="tagline-line"></span>
-      </div>
-    </div>` : '';
+  const logoHTML = '';
 
   const photoHTML = photoUrl
     ? `<img src="${photoUrl}" class="photo" alt="">`
@@ -83,13 +75,8 @@ function buildHTML(cvData, branded) {
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-@page :first { margin-top: 0mm; }
 body { font-family: 'DM Sans', sans-serif; background: white; color: #1e1e1e; }
-.logo-banner { text-align: center; padding: 28px 40px 16px; }
-.logo-wordmark { font-family: 'DM Sans', sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 4px; color: #333; text-transform: uppercase; margin-bottom: 8px; }
-.logo-tagline { display: flex; align-items: center; justify-content: center; gap: 10px; }
-.tagline-line { flex: 1; max-width: 60px; height: 0.5px; background: #aaa; display: block; }
-.tagline-text { font-size: 0.6rem; letter-spacing: 3px; color: #666; }
+
 .cv-header { padding: 32px 40px 28px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; border-bottom: 1px solid #e2ddd7; }
 .cv-name { font-family: 'DM Serif Display', serif; font-size: 2rem; color: #1a2e4a; line-height: 1.1; margin-bottom: 4px; }
 .cv-title { font-size: 0.9rem; color: #2d5a8a; font-weight: 500; margin-bottom: 12px; }
