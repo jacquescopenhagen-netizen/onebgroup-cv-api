@@ -116,7 +116,7 @@ ${logoHTML}
   <div>
     <div class="cv-name">${name}</div>
     <div class="cv-title">${jobTitle || ''}</div>
-    ${consultant ? `<div class="cv-consultant">${consultant}</div>` : ''}
+    ${consultant ? `<div class="cv-consultant"><strong>Contact at One B Group:</strong> ${consultant}</div>` : ''}
     <div class="cv-contact">${contact}</div>
   </div>
   ${photoHTML}
