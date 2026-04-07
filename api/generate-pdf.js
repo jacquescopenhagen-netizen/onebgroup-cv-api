@@ -11,7 +11,7 @@ export const config = {
 
 function buildHTML(cvData, branded) {
   const { firstName, lastName, jobTitle, consultant, language, email, phone, location, linkedin,
-          profile, photoUrl, experience, skills, education, languages, yearFilter } = cvData;
+          profile, photoUrl, experience, skills, education, certifications, languages, yearFilter } = cvData;
 
   const name = [firstName, lastName].filter(Boolean).join(' ');
   const contact = [email, phone, location, linkedin].filter(Boolean).join('  ·  ');
@@ -25,6 +25,17 @@ function buildHTML(cvData, branded) {
     return years ? parseInt(years[years.length - 1]) : 9999;
   }
 
+  const da = language === 'da';
+  const t = {
+    profile:          da ? 'PROFIL'          : 'PROFILE',
+    experience:       da ? 'ERFARING'        : 'EXPERIENCE',
+    skills:           da ? 'KOMPETENCER'     : 'SKILLS',
+    education:        da ? 'UDDANNELSE'      : 'EDUCATION',
+    certifications:   da ? 'CERTIFICERINGER' : 'CERTIFICATIONS',
+    languages:        da ? 'SPROG'           : 'LANGUAGES',
+    tech:             da ? 'Teknologi'       : 'Tech',
+  };
+
   const visibleExp = (experience || []).filter(e => e.forceInclude || parseEndYear(e.period) >= cutoffYear);
   const topSkills = (skills || []).filter(s => typeof s === 'object' && s.top);
   const allSkills = (skills || []).map(s => typeof s === 'string' ? s : s.name);
@@ -37,7 +48,7 @@ function buildHTML(cvData, branded) {
       </div>
       <div class="exp-company">${e.company || ''}</div>
       <div class="exp-desc">${(e.description || '').replace(/\n/g, '<br>').replace(/^- /gm, '• ')}</div>
-      ${e.techStack ? `<div class="exp-tech"><span class="exp-tech-label">Tech:</span> ${e.techStack}</div>` : ''}
+      ${e.techStack ? `<div class="exp-tech"><span class="exp-tech-label">${t.tech}:</span> ${e.techStack}</div>` : ''}
     </div>`).join('');
 
   const topSkillsHTML = topSkills.length ? `
@@ -55,6 +66,12 @@ function buildHTML(cvData, branded) {
       <div class="edu-school">${e.school || ''}</div>
       <div class="edu-period">${e.period || ''}</div>
       ${e.description ? `<div class="edu-desc">${e.description}</div>` : ''}
+    </div>`).join('');
+
+  const certHTML = (certifications || []).map(c => `
+    <div class="cert-item">
+      <div class="cert-name">${c.name || ''}</div>
+      <div class="cert-meta">${[c.issuer, c.year].filter(Boolean).join(' · ')}</div>
     </div>`).join('');
 
   const langHTML = (languages || []).map(l => `
@@ -112,6 +129,9 @@ body { font-family: 'DM Sans', sans-serif; background: white; color: #1e1e1e; }
 .edu-desc { font-size: 0.8rem; color: #555; margin-top: 3px; line-height: 1.5; }
 .lang-item { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 3px 0; border-bottom: 1px solid #f0f0f0; }
 .lang-level { color: #6e6e6e; font-size: 0.8rem; }
+.cert-item { margin-bottom: 10px; page-break-inside: avoid; break-inside: avoid; }
+.cert-name { font-weight: 600; font-size: 0.88rem; }
+.cert-meta { font-size: 0.78rem; color: #6e6e6e; margin-top: 1px; }
 </style>
 </head>
 <body>
@@ -127,14 +147,15 @@ ${logoHTML}
 </div>
 <div class="cv-body">
   <div class="cv-section">
-    <div class="section-title">PROFILE</div>
+    <div class="section-title">${t.profile}</div>
     <div class="profile-text">${(profile || '').replace(/\n/g, '<br>')}</div>
     ${topSkillsHTML}
   </div>
-  ${visibleExp.length ? `<div class="cv-section"><div class="section-title">EXPERIENCE</div>${expHTML}</div>` : ''}
-  ${allSkills.length ? `<div class="cv-section"><div class="section-title">SKILLS</div><div class="skills-grid">${skillsHTML}</div></div>` : ''}
-  ${education && education.length ? `<div class="cv-section"><div class="section-title">EDUCATION</div>${eduHTML}</div>` : ''}
-  ${languages && languages.length ? `<div class="cv-section"><div class="section-title">LANGUAGES</div>${langHTML}</div>` : ''}
+  ${visibleExp.length ? `<div class="cv-section"><div class="section-title">${t.experience}</div>${expHTML}</div>` : ''}
+  ${allSkills.length ? `<div class="cv-section"><div class="section-title">${t.skills}</div><div class="skills-grid">${skillsHTML}</div></div>` : ''}
+  ${education && education.length ? `<div class="cv-section"><div class="section-title">${t.education}</div>${eduHTML}</div>` : ''}
+  ${certifications && certifications.length ? `<div class="cv-section"><div class="section-title">${t.certifications}</div>${certHTML}</div>` : ''}
+  ${languages && languages.length ? `<div class="cv-section"><div class="section-title">${t.languages}</div>${langHTML}</div>` : ''}
 </div>
 </body>
 </html>`;
